@@ -18,17 +18,45 @@ public class Menu implements CommandLineRunner {
     }
 
     @Override
-    public void run(String... args) {
+    public void run(String... args)  {
         Scanner sc = new Scanner(System.in);
-        System.out.println("Digite o do grid que deseja consultar: ");
+        int option;
+        do {
+            System.out.println("1 - Consultar o grid");
+            System.out.println("2 - Ver classificação do campeonato");
+            System.out.println("0 - Sair");
+            option = sc.nextInt();
+
+            switch (option) {
+                case 1 -> listarGrid(sc);
+                case 2 -> listarClassificacao(sc);
+                case 0 -> System.out.println("Sindo...");
+                default -> System.out.println("Opção inválida");
+            }
+        }while (option != 0);
+    }
+
+    private void listarGrid(Scanner sc) {
+        System.out.println("Digite o ano do grid que deseja consultar: "); //corrigir aqui
         int ano = sc.nextInt();
 
         List<Driver> drivers = driverSyncService.importarPilotos(ano);
         for (Driver driver : drivers){
             System.out.println(driver.getName().toUpperCase());
         }
+    }
+    private void listarClassificacao(Scanner sc) {
+        System.out.println("Digite o ano do campeonato: ");
+        int ano = sc.nextInt();
+        System.out.println("Classificação do campeonato: \n");
+
+        var classificacao = driverSyncService.buscarClassificacao(ano);
+        for (var item : classificacao) {
+            System.out.println(item.position() + " - "
+                    + item.driver().givenName() + " "
+                    + item.driver().familyName() + " - "
+                    + item.points() + " pts\n");
+        }
 
     }
-
-
 }

@@ -3,6 +3,7 @@ package com.f1dpr.service;
 import com.f1dpr.client.ApiClient;
 import com.f1dpr.dto.ApiDriverResponseDTO;
 import com.f1dpr.dto.ApiDriverResponseDTO.DriverDTO;
+import com.f1dpr.dto.ApiStandingsResponseDTO;
 import com.f1dpr.model.Driver;
 import org.springframework.stereotype.Service;
 
@@ -34,5 +35,14 @@ public class DriverSyncService {
 
     public ApiClient getApiClient() {
         return apiClient;
+    }
+
+    public List<ApiStandingsResponseDTO.DriverStanding> buscarClassificacao(int ano) {
+        ApiStandingsResponseDTO resposta = apiClient.buscarClassificacao(ano);
+        return resposta.mrData()
+                .standingsTable()
+                .standingsLists()
+                .get(0)
+                .driverStandings();
     }
 }

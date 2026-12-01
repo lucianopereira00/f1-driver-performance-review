@@ -2,8 +2,10 @@ package com.f1dpr.client;
 
 
 import com.f1dpr.dto.ApiDriverResponseDTO;
+import com.f1dpr.dto.ApiStandingsResponseDTO;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestOperations;
 
 @Component
 public class ApiClient {
@@ -22,5 +24,12 @@ public class ApiClient {
                 .uri("/{ano}/drivers/", ano)
                 .retrieve()
                 .body(ApiDriverResponseDTO.class);
+    }
+
+    public ApiStandingsResponseDTO buscarClassificacao(int ano) {
+        return restClient.get()
+                .uri("/{ano}/driverStandings.json", ano)
+                .retrieve()
+                .body(ApiStandingsResponseDTO.class);
     }
 }
