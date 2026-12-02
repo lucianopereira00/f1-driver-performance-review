@@ -3,6 +3,7 @@ package com.f1dpr.dto;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.nio.file.FileStore;
 import java.util.List;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -23,7 +24,8 @@ public record ApiStandingsResponseDTO(@JsonProperty("MRData") MRData mrData) {
             String points,
             String wins,
             @JsonProperty("Driver") DriverInfo driver,
-            @JsonProperty("Constructors") List<ConstructorInfo> constructors) {}
+            @JsonProperty("Constructors") List<ConstructorInfo> constructors) {
+    }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record DriverInfo(String givenName, String familyName) {}

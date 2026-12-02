@@ -1,6 +1,7 @@
 package com.f1dpr.service;
 
 import com.f1dpr.client.ApiClient;
+import com.f1dpr.dto.ApiConstructorStandingsResponseDTO;
 import com.f1dpr.dto.ApiDriverResponseDTO;
 import com.f1dpr.dto.ApiDriverResponseDTO.DriverDTO;
 import com.f1dpr.dto.ApiStandingsResponseDTO;
@@ -44,5 +45,9 @@ public class DriverSyncService {
                 .standingsLists()
                 .get(0)
                 .driverStandings();
+    }
+    public List<ApiConstructorStandingsResponseDTO.ConstructorStanding> buscarClassificacaoConstrutores(int ano) {
+        var resposta = apiClient.buscarClassificacaoConstrutores(ano);
+        return resposta.mrData().standingsTable().standingsLists().get(0).constructorStandings();
     }
 }

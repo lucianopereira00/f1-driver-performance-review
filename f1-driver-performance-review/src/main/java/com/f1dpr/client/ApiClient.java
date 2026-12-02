@@ -1,6 +1,7 @@
 package com.f1dpr.client;
 
 
+import com.f1dpr.dto.ApiConstructorStandingsResponseDTO;
 import com.f1dpr.dto.ApiDriverResponseDTO;
 import com.f1dpr.dto.ApiStandingsResponseDTO;
 import org.springframework.stereotype.Component;
@@ -31,5 +32,11 @@ public class ApiClient {
                 .uri("/{ano}/driverStandings.json", ano)
                 .retrieve()
                 .body(ApiStandingsResponseDTO.class);
+    }
+    public ApiConstructorStandingsResponseDTO buscarClassificacaoConstrutores(int ano) {
+        return restClient.get()
+                .uri("/{ano}/constructorStandings.json", ano)
+                .retrieve()
+                .body(ApiConstructorStandingsResponseDTO.class);
     }
 }
