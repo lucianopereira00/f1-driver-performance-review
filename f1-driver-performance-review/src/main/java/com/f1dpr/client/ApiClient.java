@@ -3,10 +3,11 @@ package com.f1dpr.client;
 
 import com.f1dpr.dto.ApiConstructorStandingsResponseDTO;
 import com.f1dpr.dto.ApiDriverResponseDTO;
+import com.f1dpr.dto.ApiRaceResponseDTO;
 import com.f1dpr.dto.ApiStandingsResponseDTO;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
-import org.springframework.web.client.RestOperations;
+
 
 @Component
 public class ApiClient {
@@ -38,5 +39,12 @@ public class ApiClient {
                 .uri("/{ano}/constructorStandings.json", ano)
                 .retrieve()
                 .body(ApiConstructorStandingsResponseDTO.class);
+    }
+
+    public ApiRaceResponseDTO buscarCorridas(int ano) {
+        return restClient.get()
+                .uri("/{ano}/races.json", ano)
+                .retrieve()
+                .body(ApiRaceResponseDTO.class);
     }
 }

@@ -5,10 +5,8 @@ import com.f1dpr.service.DriverSyncService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
-import java.util.stream.Collectors;
 
 @Component
 public class Menu implements CommandLineRunner {
@@ -26,6 +24,7 @@ public class Menu implements CommandLineRunner {
             System.out.println("\n1 - Consultar o grid");
             System.out.println("2 - Ver classificação do campeonato");
             System.out.println("3 - Consultar campeonato de construtores");
+            System.out.println("4 - Consultar corridas da temporada");
             System.out.println("0 - Sair");
             option = sc.nextInt();
 
@@ -33,6 +32,7 @@ public class Menu implements CommandLineRunner {
                 case 1 -> listarGrid(sc);
                 case 2 -> listarClassificacao(sc);
                 case 3 -> listarClassificacaoConstrutores(sc);
+                case 4 -> listarCorridasDaTemporada(sc);
                 case 0 -> System.out.println("Sindo...");
                 default -> System.out.println("Opção inválida");
             }
@@ -49,7 +49,7 @@ public class Menu implements CommandLineRunner {
         }
     }
     private void listarClassificacao(Scanner sc) {
-        System.out.println("Digite o ano do campeonato: ");
+        System.out.println("Digite o ano do campeonato de pilotos: ");
         int ano = sc.nextInt();
         System.out.println("Classificação do campeonato:\n" + ano);
 
@@ -62,13 +62,25 @@ public class Menu implements CommandLineRunner {
         }
     }
     private void listarClassificacaoConstrutores(Scanner sc) {
-        System.out.println("Digite o ano do campeonato: ");
+        System.out.println("Digite o ano do campeonato de construtores: ");
         int ano = sc.nextInt();
         System.out.println("Classificação do campeonato:\n" + ano);
 
         var classificacaoEquipes = driverSyncService.buscarClassificacaoConstrutores(ano);
         for (var item : classificacaoEquipes) {
             System.out.println(item.position() + " - " + item.constructor().name() + " (" + item.points() + " pts)");
+        }
+    }
+    private void listarCorridasDaTemporada(Scanner sc) {
+        System.out.println("Digite o ano da temporada: ");
+        int ano = sc.nextInt();
+        System.out.println("Corridas da temporada " + ano + ":");
+
+        var corridas = driverSyncService.buscarCorridas(ano);
+        for (var corrida : corridas) {
+            String circuito = corrida.circuit() == null ? "" : corrida.circuit().circuitName();
+            System.out.println(corrida.round() + " - " + corrida.raceName()
+                    + " (" + circuito + ") - " + corrida.date());
         }
     }
 }
