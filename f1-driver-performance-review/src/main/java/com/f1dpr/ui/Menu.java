@@ -1,11 +1,9 @@
 package com.f1dpr.ui;
 
-import com.f1dpr.model.Driver;
 import com.f1dpr.service.DriverSyncService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
 import java.util.Scanner;
 
 @Component
@@ -43,9 +41,9 @@ public class Menu implements CommandLineRunner {
         System.out.println("Digite o ano do grid que deseja consultar: "); //corrigir aqui
         int ano = sc.nextInt();
 
-        List<Driver> drivers = driverSyncService.importarPilotos(ano);
-        for (Driver driver : drivers){
-            System.out.println(driver.getName().toUpperCase());
+        var drivers = driverSyncService.importarPilotos(ano);
+        for (var item : drivers){
+            System.out.println(item.givenName() +" - "+ item.dateOfBirth());
         }
     }
     private void listarClassificacao(Scanner sc) {
