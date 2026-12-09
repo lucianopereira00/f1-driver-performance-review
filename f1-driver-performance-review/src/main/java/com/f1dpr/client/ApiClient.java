@@ -1,10 +1,7 @@
 package com.f1dpr.client;
 
 
-import com.f1dpr.dto.ApiConstructorStandingsResponseDTO;
-import com.f1dpr.dto.ApiDriverResponseDTO;
-import com.f1dpr.dto.ApiRaceResponseDTO;
-import com.f1dpr.dto.ApiStandingsResponseDTO;
+import com.f1dpr.dto.*;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
@@ -46,5 +43,12 @@ public class ApiClient {
                 .uri("/{ano}/races.json", ano)
                 .retrieve()
                 .body(ApiRaceResponseDTO.class);
+    }
+
+    public ApiWinnersResponseDTO buscarVencedores (int ano){
+        return restClient.get()
+                .uri("/{ano}/results/1.json", ano)
+                .retrieve()
+                .body(ApiWinnersResponseDTO.class);
     }
 }

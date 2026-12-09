@@ -1,11 +1,8 @@
 package com.f1dpr.service;
 
 import com.f1dpr.client.ApiClient;
-import com.f1dpr.dto.ApiConstructorStandingsResponseDTO;
-import com.f1dpr.dto.ApiDriverResponseDTO;
+import com.f1dpr.dto.*;
 import com.f1dpr.dto.ApiDriverResponseDTO.DriverDTO;
-import com.f1dpr.dto.ApiRaceResponseDTO;
-import com.f1dpr.dto.ApiStandingsResponseDTO;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -49,6 +46,10 @@ public class DriverSyncService {
 
     public List<ApiRaceResponseDTO.RaceDTO> buscarCorridas(int ano) {
         var resposta = apiClient.buscarCorridas(ano);
+        return resposta.mrData().raceTable().races();
+    }
+    public List<ApiWinnersResponseDTO.RaceDTO> buscarVencedores(int ano) {
+        var resposta = apiClient.buscarVencedores(ano);
         return resposta.mrData().raceTable().races();
     }
 }

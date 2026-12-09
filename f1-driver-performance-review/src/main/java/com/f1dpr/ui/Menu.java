@@ -23,6 +23,7 @@ public class Menu implements CommandLineRunner {
             System.out.println("2 - Ver classificação do campeonato");
             System.out.println("3 - Consultar campeonato de construtores");
             System.out.println("4 - Consultar corridas da temporada");
+            System.out.println("5 - Consultar vencedores da temporada");
             System.out.println("0 - Sair");
             option = sc.nextInt();
 
@@ -31,6 +32,7 @@ public class Menu implements CommandLineRunner {
                 case 2 -> listarClassificacao(sc);
                 case 3 -> listarClassificacaoConstrutores(sc);
                 case 4 -> listarCorridasDaTemporada(sc);
+                case 5 -> listarVencedores(sc);
                 case 0 -> System.out.println("Sindo...");
                 default -> System.out.println("Opção inválida");
             }
@@ -43,7 +45,9 @@ public class Menu implements CommandLineRunner {
 
         var drivers = driverSyncService.importarPilotos(ano);
         for (var item : drivers){
-            System.out.println(item.givenName() +" - "+ item.dateOfBirth());
+            String dateOfBirth = item.dateOfBirth() == null ? "-/-" : item.dateOfBirth();
+            String nationality = item.nationality() == null ? " -/-" : item.nationality();
+            System.out.println(item.givenName()+ " "+ item.familyName() +" -  "+ dateOfBirth + " - " + nationality);
         }
     }
     private void listarClassificacao(Scanner sc) {
@@ -79,6 +83,16 @@ public class Menu implements CommandLineRunner {
             String circuito = corrida.circuit() == null ? "" : corrida.circuit().circuitName();
             System.out.println(corrida.round() + " - " + corrida.raceName()
                     + " (" + circuito + ") - " + corrida.date());
+        }
+    }
+    private void listarVencedores(Scanner sc) {
+        System.out.println("Digite o ano da temporada: ");
+        int ano = sc.nextInt();
+        System.out.println("Vencedores dos GPs da temporada: " + ano + ":");
+
+        var winners = driverSyncService.buscarVencedores(ano);
+        for (var winner : winners) {
+            System.out.println(winner);
         }
     }
 }
