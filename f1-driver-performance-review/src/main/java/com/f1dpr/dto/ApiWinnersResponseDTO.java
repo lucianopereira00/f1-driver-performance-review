@@ -45,5 +45,4 @@ public record ApiWinnersResponseDTO(
     public record ConstructorDTO(
             String name
     ) {}
-
 }

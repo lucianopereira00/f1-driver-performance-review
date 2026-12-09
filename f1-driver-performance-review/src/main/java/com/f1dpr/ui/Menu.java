@@ -92,7 +92,8 @@ public class Menu implements CommandLineRunner {
 
         var winners = driverSyncService.buscarVencedores(ano);
         for (var winner : winners) {
-            System.out.println(winner);
+            var vencedor = winner.results().get(0);
+            System.out.println(vencedor.position() + " - " + vencedor.driver().givenName() +" " + vencedor.driver().familyName().toUpperCase() + " - " + winner.raceName());
         }
     }
 }
