@@ -4,6 +4,7 @@ import com.f1dpr.service.DriverSyncService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
+import java.util.Locale;
 import java.util.Scanner;
 
 @Component
@@ -23,7 +24,8 @@ public class Menu implements CommandLineRunner {
             System.out.println("2 - Ver classificação do campeonato");
             System.out.println("3 - Consultar campeonato de construtores");
             System.out.println("4 - Consultar corridas da temporada");
-            System.out.println("5 - Consultar vencedores da temporada");
+            System.out.println("5 - Consultar vencedores das corridas");
+            System.out.println("6 - Consultar campeões");
             System.out.println("0 - Sair");
             option = sc.nextInt();
 
@@ -33,7 +35,8 @@ public class Menu implements CommandLineRunner {
                 case 3 -> listarClassificacaoConstrutores(sc);
                 case 4 -> listarCorridasDaTemporada(sc);
                 case 5 -> listarVencedores(sc);
-                case 0 -> System.out.println("Sindo...");
+                case 6 -> mostrarCampeao(sc);
+                case 0 -> System.out.println("Saindo...");
                 default -> System.out.println("Opção inválida");
             }
         }while (option != 0);
@@ -95,5 +98,15 @@ public class Menu implements CommandLineRunner {
             var vencedor = winner.results().get(0);
             System.out.println(vencedor.position() + " - " + vencedor.driver().givenName() +" " + vencedor.driver().familyName().toUpperCase() + " - " + winner.raceName());
         }
+    }
+    private void mostrarCampeao(Scanner sc) {
+        System.out.print("Digite o ano da temporada: ");
+        int ano = sc.nextInt();
+
+        var classificacao = driverSyncService.buscarClassificacao(ano);
+        var campeao = classificacao.get(0);
+
+        System.out.println("Campeão: "+
+                ano +" - "+ campeao.driver().givenName() + " "+campeao.driver().familyName().toUpperCase() +" - Vitórias na temporada: "+ campeao.wins() +" - Pontos: "+ campeao.points());
     }
 }
