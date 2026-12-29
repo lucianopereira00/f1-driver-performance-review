@@ -26,6 +26,7 @@ public class Menu implements CommandLineRunner {
             System.out.println("4 - Consultar corridas da temporada");
             System.out.println("5 - Consultar vencedores das corridas");
             System.out.println("6 - Consultar campeões");
+            System.out.println("7 - Comparar companheiros de equipe");
             System.out.println("0 - Sair");
             option = sc.nextInt();
 
@@ -36,6 +37,7 @@ public class Menu implements CommandLineRunner {
                 case 4 -> listarCorridasDaTemporada(sc);
                 case 5 -> listarVencedores(sc);
                 case 6 -> mostrarCampeao(sc);
+                case 7 -> compararCompanheiros(sc);
                 case 0 -> System.out.println("Saindo...");
                 default -> System.out.println("Opção inválida");
             }
@@ -107,6 +109,46 @@ public class Menu implements CommandLineRunner {
         var campeao = classificacao.get(0);
 
         System.out.println("Campeão: "+
-                ano +" - "+ campeao.driver().givenName() + " "+campeao.driver().familyName().toUpperCase() +" - Vitórias na temporada: "+ campeao.wins() +" - Pontos: "+ campeao.points());
+                ano +" -  "+ campeao.driver().givenName() + " "+campeao.driver().familyName().toUpperCase() +" - Vitórias na temporada: "+ campeao.wins() +" - Pontos: "+ campeao.points());
+    }
+
+    private void compararCompanheiros(Scanner sc) {
+        System.out.println("Digite o ano da temporada: ");
+        int ano = sc.nextInt();
+        System.out.println("Companheiros de equipe em " + ano + ":");
+
+        var duplas = driverSyncService.compararCompanheiros(ano);
+        if (duplas.isEmpty()) {
+            System.out.println("Nenhuma dupla encontrada.");
+            return;
+        }
+
+        for (var dupla : duplas) {
+            var primeiro = dupla.primeiro();
+            var segundo = dupla.segundo();
+            String confronto;
+            if (dupla.primeiroNaFrente() == dupla.segundoNaFrente()) {
+                confronto = "confronto direto empatado em " + dupla.primeiroNaFrente() + " corridas";
+            } else if (dupla.primeiroNaFrente() > dupla.segundoNaFrente()) {
+                confronto = primeiro.nome() + " na frente em " + dupla.primeiroNaFrente()
+                        + " de " + dupla.corridasJuntos() + " corridas";
+            } else {
+                confronto = segundo.nome() + " na frente em " + dupla.segundoNaFrente()
+                        + " de " + dupla.corridasJuntos() + " corridas";
+            }
+            System.out.printf(Locale.forLanguageTag("pt-BR"),
+                    "%s — %s %s pts, %d vitórias, %d pódios, média %s x %s %s pts, %d vitórias, %d pódios, média %s (%s)%n",
+                    dupla.construtor(),
+                    primeiro.nome(), formatarPontos(primeiro.pontos()), primeiro.vitorias(), primeiro.podios(), primeiro.mediaChegada(),
+                    segundo.nome(), formatarPontos(segundo.pontos()), segundo.vitorias(), segundo.podios(), segundo.mediaChegada(),
+                    confronto);
+        }
+    }
+
+    private static String formatarPontos(double pontos) {
+        if (pontos == Math.rint(pontos)) {
+            return String.format(Locale.forLanguageTag("pt-BR"), "%.0f", pontos);
+        }
+        return String.format(Locale.forLanguageTag("pt-BR"), "%.1f", pontos);
     }
 }

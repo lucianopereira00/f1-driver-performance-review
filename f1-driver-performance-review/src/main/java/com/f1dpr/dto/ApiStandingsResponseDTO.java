@@ -10,7 +10,7 @@ import java.util.List;
 public record ApiStandingsResponseDTO(@JsonProperty("MRData") MRData mrData) {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public record MRData(@JsonProperty("StandingsTable") StandingsTable standingsTable) {}
+    public record MRData(@JsonProperty("StandingsTable") StandingsTable standingsTable) { }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record StandingsTable(@JsonProperty("StandingsLists") List<StandingsList> standingsLists) {}
